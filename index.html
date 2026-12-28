@@ -38,12 +38,7 @@ figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-ra
     fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}})
       .then(function(r){return r.json()})
       .then(function(d){
-        if(d.status==='success'){
-          var m=document.createElement('p');
-          m.className='thanks'; m.setAttribute('role','status'); m.tabIndex=-1;
-          m.textContent=JSON.parse(f.dataset.options).settings.after_subscribe.success_message;
-          f.replaceWith(m); m.focus({preventScroll:true}); return;
-        }
+        if(d.status==='success'){location.href='/your-key-awaits/';return}
         if(d.status==='quarantined'&&/^https:\/\/app\.kit\.com\//.test(d.url)){location.href=d.url;return}
         var t=d.errors&&d.errors.messages;
         if(t&&t.length){var li=document.createElement('li');li.textContent=t.join(' ');e.appendChild(li);b.disabled=false;return}
